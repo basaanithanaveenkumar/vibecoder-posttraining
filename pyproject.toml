@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibecoder-posttraining"
+version = "0.1.0"
+description = "Reference implementation of a small-model post-training stack (data curation + SFT + RLVR + distillation)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# Heavy deps are optional so the toy demo runs anywhere.
+train = [
+    "torch>=2.1",
+    "transformers>=4.44",
+    "datasets>=2.20",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,7 @@
+# Core (toy demo + tests run with just numpy)
+numpy>=1.24
+
+# Real training (optional — install with: pip install -e ".[train]")
+# torch>=2.1
+# transformers>=4.44
+# datasets>=2.20
